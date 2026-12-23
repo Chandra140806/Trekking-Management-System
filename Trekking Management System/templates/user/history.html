@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Booking History</h3>
+{% if bookings %}
+<table class="table table-striped">
+    <thead><tr><th>Trek</th><th>Location</th><th>Difficulty</th><th>Status</th><th>Start Date</th></tr></thead>
+    <tbody>
+    {% for booking in bookings %}
+    <tr><td>{{ booking.trek_name }}</td><td>{{ booking.location }}</td><td>{{ booking.difficulty }}</td><td>{{ booking.status }}</td><td>{{ booking.start_date }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No history yet.</p>
+{% endif %}
+{% endblock %}

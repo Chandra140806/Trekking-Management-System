@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Edit Trek</h3>
+<form method="post">
+    <div class="row g-3">
+        <div class="col-md-6"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ trek.name }}" required></div>
+        <div class="col-md-6"><label class="form-label">Location</label><input class="form-control" name="location" value="{{ trek.location }}" required></div>
+        <div class="col-md-4"><label class="form-label">Difficulty</label><select class="form-select" name="difficulty"><option {% if trek.difficulty == 'Easy' %}selected{% endif %}>Easy</option><option {% if trek.difficulty == 'Moderate' %}selected{% endif %}>Moderate</option><option {% if trek.difficulty == 'Hard' %}selected{% endif %}>Hard</option></select></div>
+        <div class="col-md-4"><label class="form-label">Duration (days)</label><input type="number" class="form-control" name="duration" value="{{ trek.duration }}" required></div>
+        <div class="col-md-4"><label class="form-label">Available Slots</label><input type="number" class="form-control" name="available_slots" value="{{ trek.available_slots }}" required></div>
+        <div class="col-md-4"><label class="form-label">Assigned Staff</label><select class="form-select" name="assigned_staff_id"><option value="">None</option>{% for person in staff %}<option value="{{ person.id }}" {% if trek.assigned_staff_id == person.id %}selected{% endif %}>{{ person.full_name }}</option>{% endfor %}</select></div>
+        <div class="col-md-4"><label class="form-label">Status</label><select class="form-select" name="status"><option {% if trek.status == 'Pending' %}selected{% endif %}>Pending</option><option {% if trek.status == 'Approved' %}selected{% endif %}>Approved</option><option {% if trek.status == 'Open' %}selected{% endif %}>Open</option><option {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option><option {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option></select></div>
+        <div class="col-md-2"><label class="form-label">Start Date</label><input type="date" class="form-control" name="start_date" value="{{ trek.start_date }}"></div>
+        <div class="col-md-2"><label class="form-label">End Date</label><input type="date" class="form-control" name="end_date" value="{{ trek.end_date }}"></div>
+        <div class="col-12"><label class="form-label">Description</label><textarea class="form-control" name="description">{{ trek.description }}</textarea></div>
+    </div>
+    <button class="btn btn-success mt-3">Save</button>
+</form>
+{% endblock %}

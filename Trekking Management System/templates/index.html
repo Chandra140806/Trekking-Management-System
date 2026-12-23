@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold">Manage treks, staff, and bookings with ease</h1>
+    <p class="lead text-muted">A simple role-based trekking management system for Admins, Staff, and Trekkers.</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Create Account</a>
+        <a class="btn btn-outline-secondary" href="{{ url_for('login') }}">Sign In</a>
+    </div>
+</div>
+{% endblock %}

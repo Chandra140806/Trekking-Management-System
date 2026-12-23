@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ trek.name }} Participants</h3>
+{% if participants %}
+<table class="table table-striped">
+    <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Date</th></tr></thead>
+    <tbody>
+    {% for p in participants %}
+    <tr><td>{{ p.full_name }}</td><td>{{ p.email }}</td><td>{{ p.status }}</td><td>{{ p.booking_date }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="text-muted">No participants yet.</p>
+{% endif %}
+{% endblock %}

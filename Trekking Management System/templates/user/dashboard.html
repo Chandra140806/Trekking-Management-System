@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Trekker Dashboard</h2>
+<div class="row">
+    <div class="col-md-7">
+        <h4>Available Treks</h4>
+        <form class="row g-2 mb-3" action="{{ url_for('user_search') }}" method="get">
+            <div class="col-md-4"><input class="form-control" name="q" placeholder="Search trek or location"></div>
+            <div class="col-md-3"><select class="form-select" name="difficulty"><option value="">All difficulties</option><option>Easy</option><option>Moderate</option><option>Hard</option></select></div>
+            <div class="col-md-3"><input class="form-control" name="location" placeholder="Location"></div>
+            <div class="col-md-2"><button class="btn btn-outline-primary w-100">Search</button></div>
+        </form>
+        {% if treks %}
+        <div class="list-group">
+        {% for trek in treks %}
+        <div class="list-group-item d-flex justify-content-between align-items-center">
+            <div>
+                <h6 class="mb-1">{{ trek.name }}</h6>
+                <div class="text-muted small">{{ trek.location }} · {{ trek.difficulty }} · {{ trek.duration }} days</div>
+                <div class="text-muted small">Slots left: {{ trek.available_slots }} · Status: {{ trek.status }}</div>
+            </div>
+            <form method="post" action="{{ url_for('book_trek', trek_id=trek.id) }}">
+                <button class="btn btn-sm btn-success">Book</button>
+            </form>
+        </div>
+        {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-muted">No treks available right now.</p>
+        {% endif %}
+    </div>
+    <div class="col-md-5">
+        <h4>Your Bookings</h4>
+        {% if bookings %}
+        <ul class="list-group">
+        {% for booking in bookings %}
+        <li class="list-group-item"><strong>{{ booking.trek_name }}</strong><br><small>Status: {{ booking.status }} · {{ booking.trek_status }}</small></li>
+        {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-muted">No bookings yet.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

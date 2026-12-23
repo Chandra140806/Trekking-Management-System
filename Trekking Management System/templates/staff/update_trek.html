@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Update Trek</h3>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Available Slots</label>
+        <input type="number" class="form-control" name="available_slots" value="{{ trek.available_slots }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Status</label>
+        <select class="form-select" name="status">
+            <option {% if trek.status == 'Open' %}selected{% endif %}>Open</option>
+            <option {% if trek.status == 'Closed' %}selected{% endif %}>Closed</option>
+            <option {% if trek.status == 'Completed' %}selected{% endif %}>Completed</option>
+        </select>
+    </div>
+    <button class="btn btn-success">Save</button>
+</form>
+{% endblock %}

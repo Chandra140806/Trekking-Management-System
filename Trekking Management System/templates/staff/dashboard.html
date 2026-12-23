@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="mb-4">Staff Dashboard</h2>
+{% if treks %}
+<div class="list-group">
+{% for trek in treks %}
+<div class="list-group-item">
+    <div class="d-flex justify-content-between align-items-center">
+        <div>
+            <h5>{{ trek.name }}</h5>
+            <p class="mb-1">{{ trek.location }} · {{ trek.difficulty }} · Slots: {{ trek.available_slots }}</p>
+            <small>Status: {{ trek.status }}</small>
+        </div>
+        <div>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('staff_update_trek', trek_id=trek.id) }}">Update</a>
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('staff_participants', trek_id=trek.id) }}">Participants ({{ counts[trek.id] }})</a>
+        </div>
+    </div>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No treks assigned yet.</p>
+{% endif %}
+{% endblock %}

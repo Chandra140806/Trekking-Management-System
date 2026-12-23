@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Search Results</h3>
+{% if treks %}
+<div class="list-group">
+{% for trek in treks %}
+<div class="list-group-item d-flex justify-content-between align-items-center">
+    <div>
+        <h6>{{ trek.name }}</h6>
+        <div class="text-muted small">{{ trek.location }} · {{ trek.difficulty }} · {{ trek.duration }} days</div>
+    </div>
+    <form method="post" action="{{ url_for('book_trek', trek_id=trek.id) }}">
+        <button class="btn btn-sm btn-success">Book</button>
+    </form>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<p class="text-muted">No matching treks found.</p>
+{% endif %}
+{% endblock %}
